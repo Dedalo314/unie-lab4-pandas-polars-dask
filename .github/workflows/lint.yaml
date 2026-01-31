@@ -1,0 +1,14 @@
+name: Linting
+on: [push, pull_request]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install uv
+        run: curl -LsSf https://astral.sh/uv/install.sh | sh
+      - name: Run Ruff
+        run: uv run ruff check .
+      - name: Run Mypy
+        run: uv run mypy src/
